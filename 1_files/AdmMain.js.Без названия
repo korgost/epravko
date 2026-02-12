@@ -1,0 +1,277 @@
+function setCookie(CookieName,CookieValue) {
+	document.cookie=CookieName+"="+encodeURIComponent(CookieValue)+";path=/;";
+}
+
+function getCookie(nazwa) {
+	if (document.cookie!="") {
+		var toCookie=document.cookie.split("; ");
+		for (i=0; i<toCookie.length; i++) {
+			var nazwaCookie=toCookie[i].split("=")[0];
+			var wartoscCookie=toCookie[i].split("=")[1];
+			if (nazwaCookie==nazwa) {
+				//test = unescape(wartoscCookie);
+				test = decodeURIComponent(wartoscCookie);
+				return test;
+			}
+		}
+		return "" //-- Jeśli nic nie znalazło
+	}
+}
+
+function delCookie(nazwa) {
+	var dzis = new Date();
+	dzis.setDate(dzis.getDate()-1)
+	if (document.cookie!="") {
+		var toCookie=document.cookie.split("; ");
+		for (i=0; i<toCookie.length; i++) {
+			var nazwaCookie=toCookie[i].split("=")[0];
+			var wartoscCookie=toCookie[i].split("=")[1];
+			if (nazwaCookie==nazwa) {
+				document.cookie=nazwaCookie+"=;expires="+dzis.toGMTString()+";path=/";
+			}
+		}
+	}
+}
+
+function showTab (id,count) {
+	for (var i = 1; i <= count; i++) {
+		if (i == id) {
+			document.getElementById('tab'+i).className = 'tab active';
+			document.getElementById('box'+i).className = 'box active';
+		} else {
+			document.getElementById('tab'+i).className = 'tab inactive';
+			document.getElementById('box'+i).className = 'box inactive';
+		}
+	}
+}
+
+// Funkcja skalująca obraz Logo organizacji
+function setSizeLogo (e) {
+	h = e.height;
+	if (h <= 60) {
+		// Obraz mniejszy niż div
+		margin = (60 - h) / 2;
+		margin = Math.round(margin);
+		e.style.marginTop = margin+'px';
+	} else {
+		// Obraz większy niż div
+		e.height = 60;
+	}
+}
+
+// Funkcja uaktywniająca loadera strony
+function showLoader () {
+	document.getElementById('LOADER').style.display = '';
+}
+// Funkcja dezaktywująca loadera strony
+function hideLoader () {
+	document.getElementById('LOADER').style.display = 'none';
+}
+
+// Funkcja licząca czas bezczynności użytkownika i wylogowująca po jego upłynieciu
+function autoLogout (vTime) {
+	vTime = vTime * 60 * 1000;
+	setTimeout("document.getElementById('LOGOUT').style.display='block'",vTime);
+	setTimeout("document.location.href='../lib/SysLogout.php?pAutologout=1'",vTime+10000);
+}
+
+// ---------------------------------------------------------------------
+// Funkcja zaznaczająca / odznaczająca wszystkie checkboxy w formularzu
+// ---------------------------------------------------------------------
+function checkAll(aForm,aElement,aStatus){
+	for(i=0;i<aForm.elements.length;i++){
+		if(aForm.elements[i].type == "checkbox" && aForm.elements[i].name.substring(0,aElement.length) == aElement){
+			aForm.elements[i].checked=aStatus;
+		}
+	}
+} // end function
+
+// ---------------------------------------------------------------------
+// Funkcja ograniczająca propagację zdarzeń w JS
+// ---------------------------------------------------------------------
+function jStopPropagation(e) {
+
+	if(e.stopPropagation) {
+		e.stopPropagation();
+	} else {
+		e.cancelBubble = true;
+	}
+
+} // function
+
+// ---------------------------------------------------------------------
+// Funkcja sprawdzająca poprawność PESEL
+// ---------------------------------------------------------------------
+function jCheckPESEL(aElement, aUserForeignerElement, aUserBornElement){
+
+	if (aElement.value == '' || aUserForeignerElement.checked == true) {
+		// Brak walidacji PESEL
+		return true;
+	} else {
+
+		// Walidacja PESEL
+		var pesel = aElement.value;
+		var reg = /^[0-9]{11}$/;
+		var dig = (""+pesel).split("");
+		var kontrola = (1*parseInt(dig[0]) + 3*parseInt(dig[1]) + 7*parseInt(dig[2]) + 9*parseInt(dig[3]) + 1*parseInt(dig[4]) + 3*parseInt(dig[5]) + 7*parseInt(dig[6]) + 9*parseInt(dig[7]) + 1*parseInt(dig[8]) + 3*parseInt(dig[9]))%10;
+		if (kontrola == 0) kontrola = 10;
+		kontrola = 10 - kontrola;
+		if (parseInt(dig[10]) == kontrola) {
+			// PESEL OK
+			if (aUserBornElement.value == '') {
+				// Automatyczne wypełnienie Daty urodzenia z PESEL
+				var rok     = parseInt(pesel.substring(0,2),10);
+				var miesiac = parseInt(pesel.substring(2,4),10);
+				var dzien   = parseInt(pesel.substring(4,6),10);
+				if (miesiac > 80) {
+					rok += 1800;
+					miesiac = miesiac - 80;
+				} else if (miesiac > 60) {
+					rok += 2200;
+					miesiac = miesiac - 60;
+				} else if (miesiac > 40) {
+					rok += 2100;
+					miesiac = miesiac - 40;
+				} else if (miesiac > 20) {
+					rok += 2000;
+					miesiac = miesiac - 20;
+				} else {
+					rok += 1900;
+				}
+				if (miesiac < 10) miesiac = '0' + miesiac;
+				if (dzien < 10) dzien = '0' + dzien;
+				aUserBornElement.value = rok + '-' + miesiac + '-' + dzien;
+			}
+			return true;
+		} else {
+			// PESEL nieprawidłowy
+			if (confirm('Wprowadzono nieprawidłowy numer PESEL\n\nCzy chcesz poprawić?')) window.setTimeout(function () {aElement.focus();}, 0);
+			return false;
+		}
+
+	}
+
+} // end function
+
+// ---------------------------------------------------------------------
+// Funkcja obsługująca programowane alerty
+// ---------------------------------------------------------------------
+function jAlert(aTitle,aText,aEventTrue,aEventFalse,aType,aShowCancelButton,aConfirmButtonText,aCancelButtonText) {
+
+	aType = typeof aType !== 'undefined' ? aType : '';
+	aShowCancelButton = typeof aShowCancelButton !== 'undefined' ? aShowCancelButton : true;
+	aConfirmButtonText = typeof aConfirmButtonText !== 'undefined' ? aConfirmButtonText : 'Tak';
+	aCancelButtonText = typeof aCancelButtonText !== 'undefined' ? aCancelButtonText : 'Nie';
+	
+	swal({
+			title: aTitle,
+			text: aText,
+			type: aType,
+			showCancelButton: aShowCancelButton,
+			confirmButtonColor: "#79bbdf",
+			confirmButtonText: aConfirmButtonText,
+			cancelButtonText: aCancelButtonText,
+			closeOnConfirm: true,
+			closeOnCancel: true
+		},
+		function (isConfirm)  {
+			if (isConfirm) {
+				eval(aEventTrue);
+			} else {
+				eval(aEventFalse);
+			}
+		}
+	);
+
+} // function
+
+// ---------------------------------------------------------------------
+// Funkcja obsługująca DialogBox
+// ---------------------------------------------------------------------
+function jDialog() {
+	if (document.getElementById('DIALOG').style.display == 'none') {
+		document.getElementById('DIALOG').style.display = '';
+	} else {
+		document.getElementById('DIALOG').style.display = 'none';
+	}
+}
+
+// ---------------------------------------------------------------------
+// Funkcja obsługująca DialogBox (nowa wersja)
+// ---------------------------------------------------------------------
+function jDialogBox(aDialogTitle = null, aDialogContent = null) {
+	if (document.getElementById('iDIALOG').open == true) {
+		document.getElementById('iDialogTitle').innerHTML = '';
+		document.getElementById('iDialogContent').innerHTML = '';
+		document.getElementById('iDIALOG').open = false;
+	} else {
+		document.getElementById('iDialogTitle').innerHTML = aDialogTitle;
+		document.getElementById('iDialogContent').innerHTML = aDialogContent;
+		document.getElementById('iDIALOG').open = true;
+	}
+}
+
+// ---------------------------------------------------------------------
+// Funkcja skalująca IFRAME w pionie do pełnej zawartości
+// ---------------------------------------------------------------------
+function setFrameHeight(aElement){
+
+	var vheight = parent.document.getElementById(aElement).contentWindow.document.body.scrollHeight;
+	vheight = parseInt(vheight);
+
+	// Ustawiam górny margines na 0px jeśli nie jest zdefiniowany (problem domyślnych wartości przeglądarki jeśli nie są one podane)
+	if (parent.document.getElementById(aElement).contentWindow.document.body.style.marginTop == '') {
+		parent.document.getElementById(aElement).contentWindow.document.body.style.marginTop = '0px';
+	} else {
+		vMarginTop = parent.document.getElementById(aElement).contentWindow.document.body.style.marginTop;
+		//vMarginTopLength = vMarginTop.length;
+		vMarginTop = parseInt(vMarginTop.substring(0,vMarginTop.length-2));
+		vheight = vheight + vMarginTop;
+	}
+	
+	// Ustawiam dolny margines na 0px jeśli nie jest zdefiniowany (problem domyślnych wartości przeglądarki jeśli nie są one podane)
+	if (parent.document.getElementById(aElement).contentWindow.document.body.style.marginBottom == '') {
+		parent.document.getElementById(aElement).contentWindow.document.body.style.marginBottom = '0px';
+	} else {
+		vMarginBottom = parent.document.getElementById(aElement).contentWindow.document.body.style.marginBottom;
+		//vMarginBottomLength = vMarginBottom.length;
+		vMarginBottom = parseInt(vMarginBottom.substring(0,vMarginBottom.length-2));
+		vheight = vheight + vMarginBottom;
+	}
+
+	document.getElementById(aElement).height = vheight;
+	
+} // end function
+
+// ---------------------------------------------------------------------
+// Funkcja przepisująca wartość z dynamicznego filtra INPUT Właściciel do standardowego filtra SELECT Właściciel
+// ---------------------------------------------------------------------
+function jOwnerDynamicInput(aForm) {
+
+	var val = aForm.pOwnerName.value;
+	var opts = document.getElementById('iOwnerNameList').childNodes;
+	for (var i = 0; i < opts.length; i++) {
+		if (opts[i].value === val) {
+			aForm.pOwnerId.value = opts[i].getAttribute('data-value');
+			break;
+		} else {
+			aForm.pOwnerId.value = 'error';
+		}
+	} // for
+
+} // function
+
+// ---------------------------------------------------------------------
+// Funkcja aktywująca Monit
+// ---------------------------------------------------------------------
+function jMonit(aText, aType) {
+	let vMonitIcon, vMonitColor;
+	switch (aType) {
+		case 'Error': vMonitIcon = 'cancel_light.svg'; vMonitColor = '#ff0000'; break;
+		case 'Alert': vMonitIcon = 'warning_light.svg'; vMonitColor = '#f29200'; break;
+		case 'Ok': vMonitIcon = 'task_alt_light.svg'; vMonitColor = '#5ec221'; break;
+		default: vMonitIcon = 'info_light.svg'; vMonitColor = '#2f96b4'; break;
+	}
+	document.getElementById('iMONIT').innerHTML = '<div style="background-color: ' + vMonitColor + ';"><div><img src="../icon/' + vMonitIcon + '"></div><div>' + aText + '</div></div>';
+	document.getElementById('iMONIT').style.display = 'block';
+} // function

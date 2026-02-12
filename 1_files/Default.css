@@ -1,0 +1,261 @@
+/* WARTOŚCI ZDEFINIOWANE */
+:root {
+	--vMaxWidthBody: 2560px;
+	--vColorFont: #2f2f2f;
+	--vColorMenuBackground: #f2f2f2;
+	--vColorMenuItemBackground: #fff;
+	--vColorMenuItemActiveBackground: #e0f3d5;
+}
+
+/* USTAWIENIA GLOBALNE */
+/* Czcionka Calibri */
+@font-face {font-family: 'Calibri'; src: url('../font/Calibri/Calibri.woff') format('woff'); font-style: normal; font-weight: normal;}
+@font-face {font-family: 'Calibri'; src: url('../font/Calibri/Calibri-Bold.woff') format('woff'); font-style: normal; font-weight: bold;}
+@font-face {font-family: 'Calibri'; src: url('../font/Calibri/Calibri-Italic.woff') format('woff'); font-style: italic; font-weight: normal;}
+@font-face {font-family: 'Calibri'; src: url('../font/Calibri/Calibri-BoldItalic.woff') format('woff'); font-style: italic; font-weight: bold;}
+/* Ekran i czcionki */
+html {font-size: 14px;}
+body {display: flex; flex-direction: column; margin: 0 auto; min-height: 100vh; min-height: 100svh; max-width: var(--vMaxWidthBody); font: normal 14px Calibri, arial, sans-serif; color: var(--vColorFont); background-color: #fff;}
+
+/* Odnośniki */
+a {color: inherit; text-decoration: underline dotted 1px; text-underline-position: under; outline: none;}
+a:hover {text-decoration: underline solid 1px;}
+a:link, a:visited, a:hover, a:active {color: inherit;}
+
+/* MONIT */
+@keyframes AnimeMonit {0% {top: -500px;} 4% {top: 200px;} 98% {top: 200px;} 100% {top: -500px;}}
+
+#iMONIT {position: absolute; z-index: 1; top: -500px; right: 20px; width: 500px; max-width: calc(100vw - 40px); animation: AnimeMonit 20s 1;}
+#iMONIT:not(:has(div)) {display: none;}
+#iMONIT > div {display: flex; color: #fff; font-size: 1.2em; font-weight: bold; border-radius: 4px; box-shadow: 0px 0px 8px #888; cursor: pointer;}
+#iMONIT > div > div {align-self: center; margin: 10px;}
+#iMONIT > div img {display: block; width: 48px;}
+
+/* NAGŁÓWEK STRONY*/
+#iHEADER {display: flex;}
+#iHEADER > div {align-self: center; flex-grow: 1;}
+#iHEADER > div:first-of-type, #iHEADER > div:last-of-type {margin: 4px 16px; height: 52px; max-width: 200px;}
+#iHEADER > div:last-of-type {flex-grow: 0}
+#iHEADER > div p {margin: 0; white-space: nowrap;}
+#iHEADER > div p:first-of-type {font-weight: bold;}
+#iHEADER > div img {width: 100%; height: 100%; object-fit: contain;}
+
+/* MENU GŁÓWNE */
+nav.MainMenu {height: 110px; background-color: var(--vColorMenuBackground); background-image: url("../img/TloMenu.png"); background-repeat: no-repeat; background-position: right; background-size: auto 100%;}
+nav.MainMenu {display: flex;}
+nav.MainMenu > div:first-of-type {flex-grow: 1; overflow: auto; overflow-y: hidden; white-space: nowrap; scrollbar-gutter: stable; scrollbar-color: #ccc transparent; scrollbar-width: thin;}
+nav.MainMenu > div:last-of-type {flex-grow: 0;}
+nav.MainMenu ul {margin: 0; padding: 0; list-style-type: none;}
+nav.MainMenu form {display: inline-block;}
+nav.MainMenu li {margin: 0; padding: 0; width: 80px; display: inline-block; vertical-align: top;}
+nav.MainMenu li a {display: block; position: relative;}
+nav.MainMenu li img {margin: auto; margin-top: 8px; padding: 10px; display: block; width: 26px; height: 26px; background-color: var(--vColorMenuItemBackground); border: solid 4px var(--vColorMenuItemBackground); border-radius: 50%;}
+nav.MainMenu li img:hover, nav.MainMenu li a[active] img {background-color: var(--vColorMenuItemActiveBackground);}
+nav.MainMenu li img:hover {padding: 11px; width: 24px; height: 24px;}
+nav.MainMenu li a[inactive] img {filter: opacity(30%);}
+nav.MainMenu li p {margin: 8px 0; line-height: 1; text-align: center; font-size: 0.95em; font-weight: bold;}
+
+/* PASEK MENU */
+nav.BarMenu {overflow: hidden; margin-top: 8px; background-color: var(--vColorMenuItemActiveBackground); background-image: url("../img/TloBarMenu.png"); background-repeat: no-repeat; background-position: right -19px; background-size: auto 110px;}
+nav.BarMenu ul {float: left; overflow: hidden; margin: 0; padding: 0 8px; list-style: none; _background-color: var(--vColorMenuItemActiveBackground);}
+nav.BarMenu li {float: left; margin: 0; padding: 2px;}
+nav.BarMenu li a {display: block; padding: 4px; line-height: 24px; font-weight: bold; text-decoration: none; border: solid 3px var(--vColorMenuItemActiveBackground);}
+nav.BarMenu li a:hover {color: #23480c; border-color: #fff; outline: solid 1px #e0e0e0;}
+nav.BarMenu li > span {display: block; padding: 7px 0; font-weight: bold; font-style: italic;}
+nav.BarMenu li img {display: block; float: left;}
+nav.BarMenu li a img.Icon {mask-size: 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-position: center; width: 24px; height: 24px; background-color: #2f2f2f;}
+nav.BarMenu li a:hover img.Icon {background-color: #23480c;}
+nav.BarMenu li ul {display: none; position: absolute; min-width: 100px;}
+nav.BarMenu li:hover ul {display: block;}
+nav.BarMenu li li {float: none;}
+nav.BarMenu ul ul {padding: 0; background-color: var(--vColorMenuItemActiveBackground); z-index: +1;}
+nav.BarMenu ul ul li {margin: 0;}
+nav.BarMenu div {float: right; padding: 10px 8px;}
+
+/* ZAWARTOŚĆ STRONY */
+#iCONTENT {flex: 1; position: relative;}
+
+/* STOPKA STRONY*/
+#iFOOTER {box-sizing: border-box; overflow: hidden; bottom: 0; padding: 4px; width: 100%; max-width: var(--vMaxWidthBody); font-size: 0.95em; font-weight: bold; background-color: var(--vColorMenuBackground);}
+#iFOOTER div:first-of-type {float: left;}
+#iFOOTER div:last-of-type {float: right;}
+#iFOOTER div a {text-decoration: none;}
+#iFOOTER div a img {margin: 0 4px; width: 1.2em; vertical-align: text-bottom;}
+
+/* DIALOG */
+#iDIALOG {position: fixed; margin: 0; padding: 0; width: 100vw; height: 100%; border: 0; background: rgba(0, 0, 0, 0.3);}
+#iDIALOG > div {box-sizing: border-box; position: absolute; overflow: visible; top: 10vh; left: 50%; transform: translateX(-50%); width: 700px; min-height: 60px; max-width: 90vw; background-color: #fff; border: solid 1px #5ec221;}
+#iDIALOG > div > div {max-height: 90vh; overflow-x: visible; overflow-y: auto; box-sizing: border-box; position: absolute; width: 100%; min-height: 100%; background-color: #f0f8e9; border: solid 12px #fff; background-image: url("../icon/drag_click_edit.svg"); background-repeat: no-repeat; background-position: right bottom;}
+#iDIALOG > div > div > div:first-of-type {position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; overflow: hidden; border-style: solid; border-width: 1px; border-color: #5ec221; border-radius: 12px; background-color: #fff; cursor: pointer;}
+#iDIALOG > div > div > div:not(:first-of-type) {overflow: hidden; margin: 20px 200px 20px 20px;}
+#iDIALOG > div > div > div:nth-of-type(2) {text-align: center; font-size: 1.4em; font-weight: bold;}
+#iDIALOG > div > div > div input:not([type="checkbox"]), #iDIALOG > div > div > div select, #iDIALOG > div > div > div textarea {box-sizing: border-box; padding: 4px 8px; width: 100%; border: solid 2px #f2f2f2; border-radius: 8px; background-color: #fff;}
+#iDIALOG > div > div > div button {padding: 4px 8px; vertical-align: middle; font-size: 1.2em; border: solid 2px #fff; background-color: #fff;}
+#iDIALOG > div > div > div button:not(:last-of-type) {margin-right: 20px;}
+#iDIALOG > div > div > div button:hover {background-color: #e0f3d5;}
+#iDIALOG > div > div > div button img {vertical-align: middle;}
+#iDIALOG input, #iDIALOG select, #iDIALOG textarea, #iDIALOG button {font-family: inherit; font-size: inherit;}
+
+/* GRIDBOX */
+.GridBox {display: grid; grid-template-columns: auto 50%; gap: 8px;
+	margin: 8px;
+}
+.GridBox > div {padding: 8px; min-height: 140px;}
+.GridBox > div:nth-child(3n+1) {background-color: #f0f8e9;}
+.GridBox > div:nth-child(3n+2) {background-color: #fdfef9;}
+.GridBox > div:nth-child(3n+3) {background-color: #fbfbfd;}
+
+/* PRZYCISK CONTROL */
+button.Control {display: flex; align-items: center; float: right; margin: 4px; min-width: 140px; background-color: #fff; border: solid 4px #fff; outline: solid 1px #e0e0e0;}
+button.Control:hover {background-color: var(--vColorMenuItemActiveBackground);}
+button.Control p, button.Control img {margin: 4px;}
+button.Control p {width: 100%; font-size: 1.2em;}
+button.Control[disabled] {color: #888;}
+button.Control[disabled]:hover {cursor: not-allowed; background-color: #fff;}
+
+/* LEARNBOX */
+#iLearnBox {display: grid; grid-template-columns: 50% auto; gap: 8px; margin: 8px;}
+#iLearnBoxTitle {position: relative; grid-column: 1 / span 2; display: flex; justify-content: space-between; background-color: #f0f8e9;}
+#iLearnBoxTitle h1 {overflow: hidden; margin: 8px; max-height: 2.2em; line-height: 1.1em; font-size: 0.9em; font-weight: normal; cursor: help;}
+#iLearnBoxTitle h2 {overflow: hidden; margin: 8px; max-height: 2.2em; line-height: 1.1em; font-size: 1.2em; font-weight: normal; cursor: help;}
+#iLearnBoxTitle > div:not(:first-of-type) {white-space: nowrap;}
+#iLearnBoxTitle > div > div {display: inline-block; width: 110px; height: 100%;}
+#iLearnBoxTitle > div > div:first-of-type {margin-right: 8px; background-color: #fdfef9;}
+#iLearnBoxTitle > div > div:last-of-type {background-color: #fbfbfd;}
+#iLearnBoxTitle > div > div:last-of-type div {display: inline-block;}
+#iLearnBoxTitle > div > div p:first-of-type {margin: 8px 8px 4px 8px; font-size: 1.2em;}
+#iLearnBoxTitle > div > div p:last-of-type {margin: 4px; font-size: 0.9em;}
+#iLearnBoxContent > div {margin: 0 4px 4px 0;}
+#iLearnBoxContent > div img {display: block;}
+#iLearnBoxContent > div a {display: block; margin: 8px;}
+#iLearnBoxContent > div img, #iLearnBoxContent > div video, #iLearnBoxContent > div audio {box-sizing: border-box; margin-bottom: 8px; border: solid 1px #e0e0e0; box-shadow: 4px 4px 8px #888;}
+#iLearnBoxText {padding: 8px; background-color: #fdfef9;}
+#iLearnBoxText > div:first-of-type {display: flex;}
+#iLearnBoxText > div:first-of-type div:first-of-type {flex-grow: 1;}
+#iLearnBoxText > div:first-of-type div:first-of-type div:first-of-type {text-align: center; font-size: 0.9em; font-style: italic;}
+#iLearnBoxText > div:first-of-type div:last-of-type {flex-grow: 0;}
+#iLearnBoxText > div:first-of-type div:last-of-type img {margin: 0 0 0 8px; width: 20px; cursor: pointer;}
+#iLearnBoxTextQuestion {margin: 16px 0; font-size: 1.4em;}
+#iLearnBoxTextAnswer table {width: 100%;}
+#iLearnBoxTextAnswer tr:hover {cursor: pointer;}
+#iLearnBoxTextAnswer td {padding: 8px;}
+#iLearnBoxTextAnswer table tr td:last-of-type {width: 100%;}
+#iLearnBoxTextAnswer table div {border: solid 2px #e0e0e0; border-radius: 8px;}
+#iLearnBoxTextAnswer div.Number {box-sizing: border-box; width: 40px; height: 40px; line-height: 40px; text-align: center; font-size: 1.2em; font-weight: bold; border-radius: 50%;}
+#iLearnBoxTextAnswer tr:hover div.Number {background-color: var(--vColorMenuItemActiveBackground);}
+#iLearnBoxTextAnswer table div.Image {overflow: hidden;}
+#iLearnBoxTextAnswer table div.Image img {display: block; margin: auto; max-width: 100px; max-height: 100px;}
+#iLearnBoxTextAnswer table div.Answer {padding: 8px;}
+#iLearnBoxTextAnswer tr:hover div.Answer {background-color: var(--vColorMenuItemActiveBackground);}
+#iLearnBoxTextAnswer div[active] {background-color: var(--vColorMenuItemActiveBackground);}
+#iLearnBoxTextQuestion p, #iLearnBoxTextAnswer p {margin: 4px auto;}
+#iLearnBoxLogo > img {margin-left: 8px; width: 120px; opacity: 0.3;}
+
+/* KARTA WYNIKÓW EGZAMINU */
+.ScoreAnswerTrue {box-sizing: border-box; margin: auto; width: 40px; height: 40px; line-height: 38px; text-align: center; font-size: 1.2em; font-weight: bold; border: solid 2px #e0e0e0; border-radius: 50%;}
+.ScoreAnswerTrue[active] {background-color: var(--vColorMenuItemActiveBackground);}
+.ScoreAnswerTrue[inactive] {background-color: #f8d7da;}
+.ScoreAnswerText {padding: 4px; border: solid 2px #e0e0e0; border-radius: 8px;}
+.ScoreAnswerText[active] {background-color: var(--vColorMenuItemActiveBackground);}
+.ScoreAnswerText[inactive] {background-color: #f8d7da;}
+.ScoreAnswerText p {margin: 4px;}
+
+/* REKLAMY */
+#iCommercialScroll {position: absolute; bottom: 0; width: 100%; font-size: 1.2em; color: #646464;}
+#iCommercialScroll > a:first-of-type {float: right; padding: 4px 8px; background-color: #000;}
+#iCommercialScroll > marquee {padding: 4px; text-transform: uppercase; background-color: #000;}
+#iCommercialScroll > marquee > a {text-decoration: underline;}
+#iCommercialPopup {position: absolute; top: 120px; left: 50%; transform: translateX(-50%); width: 600px; max-width: 80vw; font-size: 1.2em; color: #646464;}
+#iCommercialPopup a {display: inline-block; box-sizing: border-box;}
+#iCommercialPopup a:first-of-type {float: right; padding: 4px 8px; background-color: #000;}
+#iCommercialPopup a:last-of-type {float: none; padding: 4px; width: 100%; background-color: #000;}
+#iCommercialPopup a:last-of-type img {display: block; width: 100%;}
+
+/* PROGRESS BAR */
+.ProgressBar {position: relative; overflow: hidden; height: 8px; background-color: #e0e0e0; border: solid 1px #fff; border-radius: 4px;}
+.ProgressBar > div {height: 100%;}
+.ProgressBar > div:first-of-type {background-color: #5ec221;}
+
+/* Kontener tabel */
+div.TableDiv {overflow: auto; margin: 8px; max-width: 100%; background-color: #fbfbfd;}
+
+/* Tabela List */
+table.List {border-collapse: collapse; width: 100%;}
+table.List caption {padding: 8px 4px; font-size: 1.6em; font-weight: bold; text-align: left;}
+table.List th {background-color: var(--vColorMenuItemActiveBackground);}
+table.List th:not(:first-of-type) {border-left: solid 1px #fbfbfd;}
+table.List th, table.List td {padding: 8px 4px;}
+table.List th img, table.List td img {vertical-align: middle;}
+table.List tbody.Dynamic tr:nth-of-type(odd) {background-color: #fdfef9;}
+table.List tbody.Dynamic tr:nth-of-type(even) {background-color: #fbfbfd;}
+table.List tbody.Dynamic tr:hover {background-color: #e0f3d5;}
+table.List tbody.Dynamic tr[onclick] {cursor: pointer;}
+table.List tfoot td {font-style: italic; text-align: center; color: #888;}
+table.List caption div.Filter {font-size: 1rem; font-weight: normal; text-align: right;}
+table.List caption div.Filter button.Control {display: inline-block; float: none; margin: 0; min-width: auto; font-weight: bold;}
+table.List caption div.Filter button.Control p {margin: 0 4px; width: auto; font-size: 1em;}
+table.List caption div.Filter select {width: 100px;}
+
+/* Tabela Edit */
+table.Edit {border-collapse: collapse; width: 100%;}
+table.Edit caption, table.Edit td.Caption {padding: 4px; font-size: 1.6em; font-weight: bold; text-align: left;}
+table.Edit th, table.Edit td {padding: 2px 4px;}
+table.Edit th {width: 150px; text-align: left;}
+table.Edit th > img {height: 1em;}
+table.Edit td[rowspan] img {display: block; max-width: 80px; max-height: 80px;}
+table.Edit td.Break {padding: 8px 4px; border-top: solid 8px transparent; background-color: var(--vColorMenuItemActiveBackground);}
+
+/* FORMULARZE */
+table.Edit input:not([size]):not([type="checkbox"]):not([type="date"]):not([type="time"]), table.Edit textarea {box-sizing: border-box; width: 100%; max-width: 300px; min-width: 100px;}
+table.Edit select {box-sizing: border-box; width: 100%; max-width: 300px;}
+
+/* TOOLTIP */
+img.Tooltip {vertical-align: middle; cursor: help;}
+
+/* !!! Tymczasowe style dla ikony img w górnym Menu - starych ekranów !!! */
+a.barMenu img {
+	vertical-align: middle;
+}
+a.barMenu img.icon {
+  mask-size: 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  width: 24px;
+  height: 24px;
+  background-color: #fff;
+}
+
+/* Responsywność dla ekranu pionowego */
+@media only screen and (orientation: portrait) {
+	#iHEADER {display: none;}
+	#iDIALOG > div > div > div:not(:first-of-type) {margin: 20px;}
+	.GridBox > div {grid-column: 1 / span 2}
+	#iLearnBoxTitle {flex-direction: column;}
+	#iLearnBoxContent, #iLearnBoxText {grid-column: 1 / span 2;}
+	#iLanguageFlag {display: none;}
+}
+
+/* Responsywność dla małej wysokości ekranu */
+@media only screen and (max-height: 600px) {
+	#iHEADER {display: none;}
+}
+
+/* Responsywność dla małej szerokości ekranu */
+@media only screen and (max-width: 600px) {
+	#iDIALOG > div > div > div:not(:first-of-type) {margin: 20px;}
+	.GridBox > div {grid-column: 1 / span 2}
+	#iLearnBoxTitle {flex-direction: column;}
+	#iLearnBoxContent, #iLearnBoxText {grid-column: 1 / span 2;}
+	#iLanguageFlag {display: none;}
+}
+
+/* Responsywność dla ekranu FHD+ */
+@media only screen and (min-width: 1920px) {
+	html, body {font-size: 16px;}
+	#iHEADER > div:first-of-type, #iHEADER > div:last-of-type {height: 60px;}
+	nav.MainMenu {height: 118px;}
+	nav.MainMenu li img {width: 30px; height: 30px;}
+	nav.MainMenu li img:hover {width: 28px; height: 28px;}
+	nav.BarMenu {background-size: auto 118px;}
+}

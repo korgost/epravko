@@ -1,0 +1,617 @@
+html, body {
+	font: normal 12px arial, verdana, sans-serif; 
+	background-color: #fff;
+	margin: 0px;
+	padding: 0px;
+}
+
+a:link {text-decoration: none; color: #000;}
+a:visited {text-decoration: none; color: #000;}
+a:active {text-decoration: none; color: #000;}
+a:hover {text-decoration: underline; color: #000;}
+
+a.contact:link {text-decoration: none; color: #666;}
+a.contact:visited {text-decoration: none; color: #666;}
+a.contact:active {text-decoration: none; color: #666;}
+a.contact:hover {text-decoration: underline; color: #666;}
+
+a.contextMenu:link {text-decoration: none; font-weight: bold; color: #fff;}
+a.contextMenu:visited {text-decoration: none; font-weight: bold; color: #fff;}
+a.contextMenu:active {text-decoration: none; font-weight: bold; color: #fff;}
+a.contextMenu:hover {text-decoration: underline; font-weight: bold; color: #fff;}
+
+a.admIndex:link {text-decoration: none; color: #000;}
+a.admIndex:visited {text-decoration: none; color: #000;}
+a.admIndex:active {text-decoration: none; color: #000;}
+a.admIndex:hover {text-decoration: none; color: #000;}
+
+/*----- Style struktury głównej strony - sekcje -----*/
+#HEADER {
+	display: none;
+}
+
+#LOGO {
+	display: none;
+}
+
+#MENU {
+	display: none;
+}
+
+#NAVIGATOR {
+	display: none;
+}
+
+#HELP {
+	display: none;
+}
+
+#CONTACT {
+	display: none;
+}
+
+#BODY {
+	margin: 0;
+	padding: 0;
+}
+
+#LOADER {
+	display: block;
+	position: fixed;
+	left: 50%;
+	top:50%;
+	margin: auto;
+	text-align: center;
+}
+
+#LOGOUT {
+	display: none;
+	position: fixed;
+	left: 50%;
+	top:50%;
+	width: 400px;
+	margin: auto;
+	text-align: center;
+}
+#LOGOUT p {
+	display: block;
+	position: relative;
+	left: -200px;
+	top: -100px;
+	padding: 20px;
+	font-weight: bold;
+	background-color: #f8f8f8;
+	border: solid 1px #5CC615;
+}
+
+/*----- Style klas głównych -----*/
+div.blockHeader {
+	height: 30px;
+	line-height: 30px;
+	color: #fff;
+	text-align: center;
+	font-weight: bold;
+	background: url(../img/GradientT.png);
+}
+div.blockHeaderGrey {
+	height: 30px;
+	line-height: 30px;
+	color: #fff;
+	text-align: center;
+	font-weight: bold;
+	background: url(../img/GradientGreyT.png);
+}
+div.blockHeaderLeft {
+	background: url(../img/CornerClearLT.png) no-repeat left top;
+}
+div.blockHeaderRight {
+	background: url(../img/CornerClearRT.png) no-repeat right top;
+}
+div.blockHeaderLeftGrey {
+	background: url(../img/CornerClearLT.png) no-repeat left top;
+}
+div.blockHeaderRightGrey {
+	background: url(../img/CornerClearRT.png) no-repeat right top;
+}
+div.blockBody {
+	padding: 1px 0px 0px 0px;
+}
+div.blockBodyMenu {
+	margin: 0px 2px 0px 2px;
+	background: #3a3a3a;
+}
+div.blockBodyNavigator {
+	margin: 0px 2px 0px 2px;
+	padding: 2px;
+	background: #fff;
+	text-align: center;
+}
+div.blockBodyHelp {
+	margin: 0px 2px 2px 2px;
+	padding: 4px;
+	background: #f8f8f8;
+	text-align: justify;
+	text-indent: 12px;
+	font-size: 11px;
+}
+div.blockBodyContact {
+	margin: 0px 2px 0px 2px;
+	padding: 8px 4px;
+	background: #eee;
+	text-align: center;
+	font-size: 11px;
+	color: #666;
+}
+div.blockFooter {
+	height: 15px;
+	line-height: 15px;
+	background: url(../img/GradientD.png) repeat-x bottom;
+}
+div.blockFooterGrey {
+	height: 15px;
+	line-height: 15px;
+	background: url(../img/GradientGreyD.png) repeat-x bottom;
+}
+div.blockFooterLeft {
+	background: url(../img/CornerClearLD.png) no-repeat left bottom;
+}
+div.blockFooterLeftGrey {
+	background: url(../img/CornerClearLD.png) no-repeat left bottom;
+}
+div.blockFooterRight {
+	background: url(../img/CornerClearRD.png) no-repeat right bottom;
+}
+div.blockFooterRightGrey {
+	background: url(../img/CornerClearRD.png) no-repeat right bottom;
+}
+div.contextMenu {
+	background: #5CC615;
+	color: #fff;
+	height: 30px;
+	line-height: 30px;
+	margin: 0px 0px 1px 0px;
+	padding: 0px 4px 0px 4px;
+}
+div.monit {
+	background: url(../img/IcoMonit16.png) no-repeat 7px;
+	margin: 0px 0px 1px 0px;
+	padding: 7px 4px 7px 30px;
+	border: solid 1px #5CC615;
+}
+div.listCategory {
+	margin-left: 0px;
+	width: 220px;
+	position: absolute;
+	float: left;
+}
+div.listTest {
+	margin-left: 221px;
+	position: absolute;
+	left: 224px;
+	right: 2px;
+}
+
+/*----- STYLE DLA PODŚWIETLEŃ PO NAJECHANIU MYSZKĄ -----*/
+.hoverColor:hover {
+	background-color: #f8f8f8;
+}
+
+/*----- STYLE DLA BLOKÓW WYBORU OPCJI -----*/
+div.blockOption {
+	height: 64px;
+	margin: 0px 0px 0px 0px;
+	padding: 8px 8px 8px 60px;
+	border: solid #eee 1px;
+	vertical-align: bottom;
+}
+
+/*----- Style klas sekcji MENU -----*/
+ul.menu, ul.menu li.menu {
+	display: block;
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+ul.menu li.menu {
+	padding: 0px;
+	margin: 0px;
+}
+ul.menu a:link, ul.menu a:visited {
+	background: #5CC615;
+	display: block;
+	height: 36px;
+	line-height: 36px;
+	text-decoration: none;
+	padding: 0px 0px 0px 6px;
+	font-weight: bold;
+	color: #fff;
+	list-style: none;
+	outline: none;
+}
+ul.menu a:hover {
+	background-color: #3a3a3a;
+	color: #fff;
+}
+ul.submenu, ul.submenu li.submenu {
+	display: block;
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+ul.submenu li.submenu {
+	padding: 0px;
+	margin: 0px;
+}
+ul.submenu a:link, ul.submenu a:visited {
+	background: #fff;
+	display: block;
+	height: 36px;
+	line-height: 36px;
+	text-decoration: none;
+	padding: 0px 0px 0px 6px;
+	color: #000;
+	list-style: none;
+}
+ul.submenu a:hover {
+	background-color: #f8f8f8;
+	color: #000;
+}
+
+/*----- Style klas sekcji MENU poziomego  -----*/
+div.barMenu {
+	display: none;
+}
+ul.barMenu, ul.barMenu li.barMenu {
+	display: block;
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+ul.barMenu {
+	float: left;
+	padding: 0px;
+	margin: 0px;
+}
+ul.barMenu li.barMenu {
+	float: left;
+}
+ul.barMenu a.barMenu:link, ul.barMenu a.barMenu:visited {
+	display: block;
+	padding: 0px 6px;
+	text-align: left;
+	text-decoration: none;
+	font-weight: bold;
+	color: #fff;
+}
+a.barMenu:hover {
+	background-color: #3a3a3a;
+}
+
+/*----- Style klas submenu dla poziomego MENU -----*/
+li.barMenu:hover ul {
+	display: block;
+}
+ul.barSubMenu {
+	display: none;
+	position: absolute;
+	z-index: 10;
+	background-color: #5CC615;
+}
+li.barSubMenu {
+	clear: left;
+	width: 100%;
+}
+
+/*----- Style klas sekcji bloku filtrowania  -----*/
+div.barFilter {
+	background: #eee;
+	min-height: 30px;
+	line-height: 30px;
+	margin: 0px 0px 1px 0px;
+	padding: 0px;
+	overflow: hidden;
+	text-align: right;
+}
+
+/*----- Style dla zakładek -----*/
+div.tab {
+	overflow: hidden;
+}
+ul.tab, ul.tab li.tab {
+	display: block;
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+	float: left;
+}
+ul.tab a.tab:link, ul.tab a.tab:visited {
+	display: block;
+	padding: 0px 6px;
+	line-height: 30px;
+	text-align: left;
+	text-decoration: none;
+	font-weight: bold;
+	color: #000;
+	outline: none;
+}
+li.tab {
+	border-right: solid 1px #fff;
+}
+li.tab:hover {
+	background-color: #eee;
+}
+li.active {
+	background-color: #eee;
+	border-bottom: solid 1px #eee;
+}
+li.inactive {
+	border-bottom: solid 1px #fff;
+	background-color: #ccc;
+}
+div.active {
+	display: block;
+}
+div.inactive {
+	display: none;
+}
+div.box {
+	border: solid 1px #eee;
+}
+
+/*----- Style dla tabel -----*/
+table.edit {
+	background: #fff;
+}
+td.title {
+	background: #eee;
+	font-weight: bold;
+	height: 30px;
+	line-height: 30px;
+	padding: 0px 4px 0px 4px;
+}
+td.label {
+	background: #f8f8f8;
+	padding: 5px 4px 5px 8px;
+	text-align: right;
+	white-space: nowrap;
+}
+td.data {
+	padding: 2px 2px 2px 2px;
+	background: #fff;
+}
+td.text {
+	padding: 2px 2px 2px 2px;
+	background: #fff;
+	font-weight: bold;
+	text-align: center;
+	height: 30px;
+}
+td.button {
+	padding: 2px 2px 2px 2px;
+	text-align: left;
+	height: 30px;
+}
+
+td.listColumn {
+	text-align: center;
+	font-weight: bold;
+	height: 29px;
+	line-height: 29px;
+	background: #f8f8f8;
+	padding-left: 4px;
+	padding-right: 4px;
+	border-left: #fff solid 1px;
+	border-bottom: #999 solid 1px;
+	white-space: nowrap;
+}
+td.listColumnL {
+	text-align: center;
+	font-weight: bold;
+	height: 29px;
+	background: #f8f8f8;
+	padding-left: 4px;
+	padding-right: 4px;
+	border-bottom: #999 solid 1px;
+	white-space: nowrap;
+}
+td.listData {
+	padding: 2px 4px 0px 4px;
+	height: 26px;
+}
+td.listDataCenter {
+	padding: 2px 4px 0px 4px;
+	height: 26px;
+	text-align: center;
+}
+td.listDataRight {
+	padding: 2px 4px 0px 4px;
+	height: 26px;
+	text-align: right;
+}
+td.listDataIcon {
+	padding: 2px 4px 0px 4px;
+	text-align: center;
+}
+
+/*----- STYLE DLA TABEL RAPORTÓW -----*/
+table.rep {
+	border-collapse: collapse;
+	empty-cells: show;
+	margin-top: 1px;
+	width: 100%;
+	border: solid 1px #eee;
+}
+th.rep {
+	padding: 6px;
+	border: solid 1px #eee;
+	background-color: #eee;
+}
+td.repTitle {
+	padding: 6px;
+	line-height: 18px;
+	text-align: center;
+	border: solid 1px #eee;
+}
+td.rep {
+	padding: 6px;
+	border: solid 1px #eee;
+}
+div.repInfo {
+	margin-top: 1px;
+	padding: 20px;
+	text-align: center;
+	border: solid 1px #eee;
+}
+
+/*----- STYLE DLA PARAMETRÓW RAPORTÓW -----*/
+table.repParam {
+	border-collapse: collapse;
+	empty-cells: show;
+	width: 100%;
+	border: solid 1px #eee;
+	background-color: #eee;
+}
+th.repParam {
+	padding: 6px;
+	text-align: left;
+}
+td.repParam {
+	padding: 6px 6px 6px 12px;
+	white-space: nowrap;
+}
+td.repParamForm {
+	padding: 0px;
+}
+
+/*----- STYLE DLA KATEGORII -----*/
+ul.listCategory {
+	margin: 10px 0px 10px 0px;
+	padding: 0px 10px 0px 20px;
+}
+
+li.listCategory {
+	margin: 5px 0px 5px 0px;
+}
+
+/*----- Style dla navigatora kategorii -----*/
+ul.naviCategory {
+	list-style-type: disc;
+	line-height: 26px;
+	margin: 0px;
+	padding-left: 20px;
+}
+li.naviCategory {
+	list-style-type: disc;
+}
+li.naviCategoryCurrent {
+	list-style-type: circle;
+	font-weight: bold;
+	text-decoration: underline;
+}
+li.naviCategoryOfCurrent {
+	list-style-type: circle;
+}
+li.naviCategoryGoUp {
+	list-style-type: none;
+	font-weight: bold;
+	border-bottom: solid 1px #ddd;
+}
+
+/*----- Style dla sekcji rozwiazywania egzaminu -----*/
+div.goQuestionText {
+	margin-bottom: 1px;
+	padding: 24px 12px;
+	border: solid 1px #eee;
+	text-align: center;
+	font-size: 14px;
+	background-color: #f8f8f8;
+}
+
+div.goQuestionImage {
+	margin-bottom: 1px;
+	border: solid 1px #eee;
+	text-align: center;
+}
+
+div.goButtonAction {
+	margin: 0px 0px;
+	padding: 4px;
+	background-color: #eee;
+}
+
+table.goListAnswer {
+	margin: 1px 0px 0px 1px;
+	border-collapse: collapse;
+	border-spacing: 1px 0px;
+	border: solid 1px #eee;
+}
+
+td.goAnswerLabel {
+	width: 1%;
+	padding: 24px 6px 24px 12px;
+	font-weight: bold;
+	text-align: center;
+	border-top: solid 1px #eee;
+	border-bottom: solid 1px #eee;
+}
+
+td.goAnswerImage {
+	width: 1%;
+	padding: 6px;
+	border-top: solid 1px #eee;
+	border-bottom: solid 1px #eee;
+}
+
+td.goAnswerSelect {
+	width: 1%;
+	padding: 6px;
+	border-top: solid 1px #eee;
+	border-bottom: solid 1px #eee;
+}
+
+td.goAnswerText {
+	padding: 24px 6px;
+	text-align: left;
+	font-size: 14px;
+	border-top: solid 1px #eee;
+	border-bottom: solid 1px #eee;
+}
+
+td.goAnswerTextLabel {
+	width: 1%;
+	padding: 6px;
+	font-weight: bold;
+	text-align: center;
+	background: #eee;
+}
+
+td.goAnswerTextData {
+	padding: 0px;
+	border: solid 1px #3a3a3a;
+	text-align: left;
+}
+
+textarea.goAnswerTextData {
+	display: block;
+	width: 100%;
+	margin: 0px;
+	padding: 0px;
+	height: 124px;
+	border-width: 0px;
+}
+
+/*----- Style indeksu -----*/
+sup {
+	font-size: 8px;
+}
+
+/*----- Style dla formularzy -----*/
+input.button {
+	width: 130px; height: 25px;
+}
+input, select, textarea, button {
+	font: normal 12px arial, verdana, sans-serif;
+}
+textarea {
+	width: 400px;
+}
